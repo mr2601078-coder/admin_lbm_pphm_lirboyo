@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/logo1.png">
+    <link rel="icon" type="image/png" href="logo1.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Keputusan - Maktabah PPHM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        /* Gaya Global */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        /* Gaya Dashboard */
+        #dashboard-page {
+            flex-grow: 1;
+        }
+
+        .top-logo {
+            display: block;
+            margin: 20px auto;
+            max-height: 100px;
+            width: auto;
+        }
+
+        .container-fluid {
+            max-width: 1400px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Typography dan Form */
+        h2 {
+            color: #007bff;
+            font-weight: 700;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .card {
+            border-radius: 10px;
+        }
+
+        .badge {
+            font-size: 0.75em;
+            font-weight: 600;
+            padding: 0.5em 0.8em;
+            border-radius: 10px;
+        }
+
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+        }
+
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+
+        .toast-body {
+            font-weight: 600;
+        }
+
+        /* Category Summary */
+        .category-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .category-summary .card {
+            flex: 1 1 180px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+            min-width: 150px;
+        }
+
+        .category-summary .card:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .category-summary .card-body {
+            padding: 1rem 0.5rem;
+            line-height: 1.2;
+        }
+
+        .category-summary .card h6 {
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .category-summary .card h5 {
+            font-weight: 700;
+        }
+
+        /* Active State Styles */
+        .category-summary .card[data-kategori="all"].active {
+            background-color: #007bff !important;
+            color: white !important;
+        }
+
+        .category-summary .card:not([data-kategori="all"]).active {
+            background-color: #17a2b8 !important;
+            color: white !important;
+        }
+
+        /* Daftar Masalah Cards */
+        .card-text.text-truncate {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+            max-height: 4.2em;
+        }
+
+        /* Gaya Khusus untuk Teks Arab */
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            direction: rtl;
+            text-align: right;
+            line-height: 2;
+        }
+
+        .arabic-preview {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            direction: rtl;
+            text-align: right;
+            color: #28a745;
+        }
+
+        /* Memastikan Teks Latin/Indonesia di modal detail tetap rata kiri */
+        #detailModalContent span.indonesian {
+            display: block;
+            text-align: left;
+            margin-bottom: 0.5rem;
+        }
+
+        #detailModalContent div.field-label {
+            font-weight: bold;
+            color: #555;
+            margin-top: 1rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 767.98px) {
+            body {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .container-fluid {
+                padding: 1rem;
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 0;
+            }
+        }
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo1.png">
+    <link rel="icon" type="image/png" href="logo1.png">
+</head>
+
+<body>
+
+    <div id="dashboard-page" style="display: block;">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="logo1.png" alt="Logo PPHM" class="d-inline-block align-top me-2" style="height: 30px; width: auto;" onerror="this.style.display='none'">
+                    <span>Maktabah PPHM</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold" href="add_keputusan.html"><i class="fas fa-gavel me-1"></i> Keputusan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add_rumusan.html"><i class="fas fa-file-alt me-1"></i> Rumusan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add_nadzom.html"><i class="fas fa-music me-1"></i> Nadzom & Doa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-danger fw-bold" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-1"></i> Keluar</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <img src="logo1.png" alt="Logo PPHM" class="top-logo">
+
+        <div class="container-fluid py-5">
+            <h2 class="mb-4 text-center" id="form-title"><i class="fas fa-edit me-2"></i> Tambah Hasil Keputusan</h2>
+
+            <div id="form-tambah-edit" class="p-4 border rounded shadow-sm mb-5">
+
+                <!-- 1. JUDUL -->
+                <div class="mb-3">
+                    <label for="judul" class="form-label"><i class="fas fa-book me-2 text-primary"></i> Judul</label>
+                    <input type="text" id="judul" class="form-control"
+                        placeholder="Contoh: Hukum Membawa Zam-Zam Ke Kamar Hotel" required />
+                </div>
+
+                <!-- 2. DESKRIPSI (Opsional) -->
+                <div class="mb-3">
+                    <label for="deskripsiMasalah" class="form-label">
+                        <i class="fas fa-file-alt me-2 text-primary"></i> Deskripsi Masalah (Opsional)
+                    </label>
+                    <textarea id="deskripsiMasalah" class="form-control" rows="2"
+                        placeholder="Penjelasan detail atau konteks masalah..."></textarea>
+                </div>
+
+                <!-- 3. PERTANYAAN -->
+                <div class="mb-3">
+                    <label for="pertanyaan" class="form-label"><i class="fas fa-question-circle me-2 text-primary"></i>
+                        Pertanyaan</label>
+                    <textarea id="pertanyaan" class="form-control" rows="3" placeholder="Tuliskan pertanyaan utama..."
+                        required></textarea>
+                </div>
+
+                <!-- 4. JAWABAN -->
+                <div class="mb-3">
+                    <label for="jawaban" class="form-label"><i class="fas fa-check-circle me-2 text-primary"></i>
+                        Jawaban</label>
+                    <textarea id="jawaban" class="form-control" rows="5"
+                        placeholder="Tulis jawaban permasalahan di sini..." required></textarea>
+                </div>
+
+                <!-- 5. REFERENSI (Arab) -->
+                <div class="mb-3">
+                    <label for="referensi" class="form-label"><i class="fas fa-book-reader me-2 text-primary"></i>
+                        Referensi (Teks Arab)</label>
+                    <textarea id="referensi" class="form-control arabic-text" rows="5"
+                        placeholder="اكتب المراجع من الكتب هنا..."></textarea>
+                    <div class="form-text">Gunakan font Arab untuk bagian ini.</div>
+                </div>
+
+                <!-- 6. PENULIS (Opsional) -->
+                <div class="mb-3">
+                    <label for="penulis" class="form-label"><i class="fas fa-user-edit me-2 text-primary"></i> Penulis
+                        (Opsional)</label>
+                    <input type="text" id="penulis" class="form-control"
+                        placeholder="Contoh: Nama Anda, default: Admin" />
+                </div>
+
+                <!-- 7. KATEGORI -->
+                <div class="mb-3">
+                    <label for="kategori" class="form-label"><i class="fas fa-tags me-2 text-primary"></i>
+                        Kategori</label>
+                    <select id="kategori" class="form-select" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <optgroup label="AL-QUR'AN">
+                            <option value="SEPUTAR AL-QUR'AN">📖 SEPUTAR AL-QUR'AN</option>
+                            <option value="TAJWID">🔍 TAJWID</option>
+                            <option value="TAFSIR">📚 TAFSIR</option>
+                        </optgroup>
+                        <option value="AL-QUR'AN">📜 AL-QUR'AN</option>
+                        <option value="AL-HADIST">📜 AL-HADIST</option>
+                        <option value="AQIDAH">🌟 AQIDAH</option>
+                        <option value="HIBAH">🌟 HIBAH</option>
+                        <option value="ZAKAT">🌟 ZAKAT</option>
+                        <option value="BUSANA">🤝 BUSANA</option>
+                        <option value="KEPERCAYAAN DAN MITOS">🌟 KEPERCAYAAN DAN MITOS</option>
+                        <option value="JIHAD"> JIHAD</option>
+                        <option value="SOSIAL">🌟 SOSIAL</option>
+                        <option value="KEDOKTERAN">🌟 KEDOKTERAN</option>
+                        <option value="GHOSOB">🌟 GHOSOB</option>
+                        <option value="FATHUL QORIB PPHM">📒 FATHUL QORIB PPHM</option>
+                        <option value="HASIL KEPUTUSAN">📗 HASIL KEPUTUSAN</option>
+                        <option value="BMK PPHM">📘 BMK PPHM</option>
+                        <option value="KUMPULAN RUSEM">📝 KUMPULAN RUSEM</option>
+                        <option value="THAHARAH">💧 THAHARAH</option>
+                        <option value="SHALAT">🕌 SHALAT</option>
+                        <option value="ZAKAT INFAQ SHODAQOH">💰 ZAKAT INFAQ SHODAQOH</option>
+                        <option value="PUASA">🌙 PUASA</option>
+                        <option value="HAJI">🕋 HAJI</option>
+                        <option value="MU'AMALAH">🤝 MU'AMALAH</option>
+                        <option value="MUNAKAHAT">💍 MUNAKAHAT</option>
+                        <option value="KELUARGA">👨‍👩‍👧‍👦 KELUARGA</option>
+                        <option value="MUSLIMAH">🧕 MUSLIMAH</option>
+                        <option value="JANAZAH">⚰️ JANAZAH</option>
+                        <option value="MAWARITS">⚖️ MAWARITS</option>
+                        <option value="WAQAF">🎁 WAQAF</option>
+                        <option value="MAKANAN & MINUMAN">🍽️ MAKANAN & MINUMAN</option>
+                        <option value="UDHKHIYYAH">🐑 UDHKHIYYAH</option>
+                        <option value="HEWAN">🐾 HEWAN</option>
+                        <option value="SUMPAH & NADZAR">🤞 SUMPAH & NADZAR</option>
+                        <option value="JINAYAT">⚔️ JINAYAT</option>
+                        <option value="KONTEMPORER">🌐 KONTEMPORER</option>
+                        <option value="USHUL FIQIH">🧠 USHUL FIQIH</option>
+                        <option value="SIYASAH & KEBANGSAAN">🏛️ SIYASAH & KEBANGSAAN</option>
+                        <option value="ADAB DAN AKHLAQ">😇 ADAB DAN AKHLAQ</option>
+                        <option value="TASHAWUF">🧘 TASHAWUF</option>
+                        <option value="DOA WIRID SHOLAWAT & DZIKIR">🤲 DOA WIRID SHOLAWAT & DZIKIR</option>
+                        <option value="FADHOILUL A'MAAL">⭐ FADHOILUL A'MAAL</option>
+                        <option value="TARIKH">⏳ TARIKH</option>
+                        <option value="KITAB KUNING">📖 KITAB KUNING</option>
+                        <option value="MAKALAH ASWAJA">📰 MAKALAH ASWAJA</option>
+                        <option value="HIKMAH">💡 HIKMAH</option>
+                        <option value="ILMU ALAT">🛠️ ILMU ALAT</option>
+                        <optgroup label="SERBA SERBI">
+                            <option value="MAKAN">🍎 MAKAN</option>
+                            <option value="MINUM">☕ MINUM</option>
+                            <option value="SERBA SERBI LAIN">❓ SERBA SERBI LAIN</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <button id="tambahBtn" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i> Simpan Hasil Keputusan
+                    </button>
+                    <button id="batalBtn" class="btn btn-secondary d-none">
+                        <i class="fas fa-times me-2"></i> Batal
+                    </button>
+                </div>
+            </div>
+
+            <hr class="my-5" />
+
+            <div class="text-center mb-5">
+                <button id="showListBtn" class="btn btn-success btn-lg">
+                    <i class="fas fa-eye me-2"></i> Tampilkan Daftar Keputusan
+                </button>
+            </div>
+
+            <div id="masalah-section" style="display: none;">
+
+                <h2 class="mb-4 text-center"><i class="fas fa-list-alt me-2"></i> Daftar Hasil Keputusan</h2>
+
+                <div id="category-summary" class="category-summary">
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" id="searchInput" class="form-control"
+                        placeholder="Cari berdasarkan judul, pertanyaan, atau kategori..." />
+                </div>
+
+                <div id="daftar-masalah-container">
+                    <div class="spinner-container">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal Hapus -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteConfirmModalLabel">Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-exclamation-triangle text-danger"
+                        style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p class="mt-3">Apakah Anda yakin ingin menghapus data ini secara permanen?</p>
+                    <input type="hidden" id="deleteId" value="">
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="detailModalLabel"><i class="fas fa-eye me-2"></i> Detail Keputusan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 id="detailModalJudul" class="text-primary mb-3">Judul Masalah</h4>
+                    <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                        <span class="badge bg-info" id="detailModalKategori">Kategori</span>
+                        <span class="text-muted small" id="detailModalPenulis">Ditulis oleh: Admin</span>
+                    </div>
+                    <div id="detailModalContent" class="p-3 bg-light border rounded"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-warning" id="modalEditBtn"><i class="fas fa-edit me-1"></i>
+                        Edit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- KONFIGURASI SUPABASE ---
+        // Ganti dengan URL dan KEY Supabase project Anda yang sesuai
+        const supabaseUrl = 'https://fbeisnjgojpwsafcregm.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZWlzbmpnb2pwd3NhZmNyZWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4OTg0ODEsImV4cCI6MjA4MzQ3NDQ4MX0.g0WpM6yIe5cn1u4PScbbyfMLHrpsvacQsqVXhQ77tZY'
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey)
+
+        // Auth Check
+        async function checkAuth() {
+            const { data: { session }, error } = await supabaseClient.auth.getSession();
+            if (error || !session || session.user.email !== 'mr2601078@gmail.com') {
+                window.location.href = 'login.html';
+            }
+        }
+        checkAuth();
+
+        // Logout logic
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                await supabaseClient.auth.signOut();
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Nama Tabel
+        const TABLE_NAME = "lirboyo_menyangkal";
+
+        // --- DOM Elements ---
+        const judulInput = document.getElementById("judul");
+        const deskripsiInput = document.getElementById("deskripsiMasalah");
+        const pertanyaanInput = document.getElementById("pertanyaan");
+        const jawabanInput = document.getElementById("jawaban");
+        const referensiInput = document.getElementById("referensi");
+        const penulisInput = document.getElementById("penulis");
+        const kategoriInput = document.getElementById("kategori");
+
+        const tambahBtn = document.getElementById("tambahBtn");
+        const batalBtn = document.getElementById("batalBtn");
+        const formTitle = document.getElementById("form-title");
+        const showListBtn = document.getElementById("showListBtn");
+        const masalahSection = document.getElementById("masalah-section");
+        const daftarMasalahContainer = document.getElementById("daftar-masalah-container");
+        const searchInput = document.getElementById("searchInput");
+        const categorySummaryContainer = document.getElementById("category-summary");
+        const toastContainer = document.getElementById("toast-container");
+
+        // Modal
+        const deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
+        const detailModalJudul = document.getElementById("detailModalJudul");
+        const detailModalKategori = document.getElementById("detailModalKategori");
+        const detailModalPenulis = document.getElementById("detailModalPenulis");
+        const detailModalContent = document.getElementById("detailModalContent");
+        const modalEditBtn = document.getElementById("modalEditBtn");
+
+        // State Vars
+        let docIdToEdit = null;
+        let docIdToDelete = null;
+        let allDataCache = [];
+        let allCategoriesCache = []; // Cache for summary counts
+        let currentFilter = 'all';
+
+        // --- UTILS ---
+        async function fetchAllCategories() {
+            let allCategories = [];
+            let from = 0;
+            const step = 999;
+            let more = true;
+
+            while (more) {
+                const { data, error } = await supabaseClient
+                    .from(TABLE_NAME)
+                    .select('kategori, penulis')
+                    .range(from, from + step);
+
+                if (error) throw error;
+
+                if (data.length > 0) {
+                    allCategories = allCategories.concat(data);
+                    from += data.length;
+                    if (data.length < step) more = false;
+                } else {
+                    more = false;
+                }
+            }
+            return allCategories;
+        }
+
+        function showToast(message, type = 'success') {
+            const toastHtml = `
+                <div class="toast align-items-center text-white bg-${type} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+                    <div class="d-flex">
+                        <div class="toast-body">${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>`;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHtml;
+            toastContainer.appendChild(wrapper.firstElementChild);
+            new bootstrap.Toast(toastContainer.lastElementChild).show();
+        }
+
+        function resetForm() {
+            judulInput.value = "";
+            deskripsiInput.value = "";
+            pertanyaanInput.value = "";
+            jawabanInput.value = "";
+            referensiInput.value = "";
+            kategoriInput.value = "";
+            penulisInput.value = "";
+
+            docIdToEdit = null;
+            tambahBtn.innerHTML = '<i class="fas fa-save me-2"></i> Simpan Hasil Keputusan';
+            formTitle.innerHTML = '<i class="fas fa-edit me-2"></i> Tambah Hasil Keputusan';
+            batalBtn.classList.add("d-none");
+            window.scrollTo(0, 0);
+        }
+
+        // --- CRUD OPERATIONS ---
+
+        // 1. ADD / UPDATE
+        tambahBtn.addEventListener("click", async () => {
+            const judul = judulInput.value.trim();
+            const deskrispi = deskripsiInput.value.trim();
+            const pertanyaan = pertanyaanInput.value.trim();
+            const jawaban = jawabanInput.value.trim();
+            const referensi = referensiInput.value.trim();
+            const kategori = kategoriInput.value;
+            let penulis = penulisInput.value.trim();
+
+            if (!judul || !pertanyaan || !jawaban || !kategori) {
+                showToast("⚠️ Harap isi semua kolom wajib (Judul, Pertanyaan, Jawaban, Kategori).", "warning");
+                return;
+            }
+
+            // Penulis logic: Jika kosong => Admin, jika ada => nama + (Admin)
+            const finalPenulis = penulis ? `${penulis} (Admin)` : 'Admin';
+
+            const payload = {
+                judul: judul,
+                deskripsi_masalah: deskrispi,
+                pertanyaan: pertanyaan,
+                jawaban: jawaban,
+                referensi: referensi,
+                kategori: kategori,
+                penulis: finalPenulis,
+                timestamp: new Date().toISOString()
+            };
+
+            tambahBtn.disabled = true;
+            tambahBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Menyimpan...';
+
+            try {
+                let error;
+                if (docIdToEdit) {
+                    // Update
+                    const { error: err } = await supabaseClient
+                        .from(TABLE_NAME)
+                        .update(payload)
+                        .eq('id', docIdToEdit);
+                    error = err;
+                } else {
+                    // Insert
+                    const { error: err } = await supabaseClient
+                        .from(TABLE_NAME)
+                        .insert([payload]);
+                    error = err;
+                }
+
+                if (error) throw error;
+
+                showToast(docIdToEdit ? "✅ Data berhasil diperbarui!" : "✅ Data berhasil ditambahkan!");
+                resetForm();
+
+                // Jika list sedang terbuka, refresh list
+                if (masalahSection.style.display === 'block') {
+                    fetchAndDisplayData();
+                }
+
+            } catch (err) {
+                console.error("Error saving data:", err);
+                showToast("❌ Gagal menyimpan data: " + err.message, "danger");
+            } finally {
+                tambahBtn.disabled = false;
+                if (docIdToEdit) {
+                    tambahBtn.innerHTML = '<i class="fas fa-save me-2"></i> Perbarui Masalah';
+                } else {
+                    tambahBtn.innerHTML = '<i class="fas fa-save me-2"></i> Simpan Hasil Keputusan';
+                }
+            }
+        });
+
+        // 2. READ (List View)
+        showListBtn.addEventListener("click", fetchAndDisplayData);
+
+        async function fetchAndDisplayData() {
+            showListBtn.disabled = true;
+            showListBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Memuat Data...`;
+
+            try {
+                // 1. Fetch Summary Data (All Categories) - Use pagination to get EVERYTHING
+                const summaryPromise = fetchAllCategories();
+
+                // 2. Fetch List Data (Preview) - Limit kept small for performance
+                const listPromise = supabaseClient
+                    .from(TABLE_NAME)
+                    .select('*')
+                    .order('timestamp', { ascending: false })
+                    .limit(50); // Preview only
+
+                const listResult = await listPromise;
+                const summaryData = await summaryPromise;
+
+                if (listResult.error) throw listResult.error;
+
+                allCategoriesCache = summaryData || [];
+                allDataCache = listResult.data || [];
+
+                renderCategorySummary(allCategoriesCache);
+                renderDataList(filterData(allDataCache));
+
+                masalahSection.style.display = 'block';
+                showListBtn.style.display = 'none';
+
+            } catch (err) {
+                console.error("Error fetching data:", err);
+                showToast("❌ Gagal mengambil data: " + err.message, "danger");
+                showListBtn.innerHTML = `<i class="fas fa-redo me-2"></i> Coba Lagi`;
+            } finally {
+                showListBtn.disabled = false;
+            }
+        }
+
+        function filterData(data) {
+            let filtered = data;
+
+            // Filter by category or somebody
+            if (currentFilter === 'somebody') {
+                filtered = filtered.filter(item => (item.penulis || '').toLowerCase().includes('somebody'));
+            } else if (currentFilter !== 'all') {
+                filtered = filtered.filter(item => item.kategori === currentFilter);
+            }
+
+            //         (item.kategori || '').toLowerCase().includes(text)
+            //     );
+            // }
+
+            return filtered;
+        }
+
+        // --- IMPLEMENTASI PENCARIAN SERVER-SIDE ---
+
+        // Debounce timer untuk mencegah request berlebihan saat mengetik
+        let searchTimer;
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.trim();
+            clearTimeout(searchTimer);
+
+            if (query.length > 2) {
+                // Tunggu 500ms setelah user berhenti mengetik baru search
+                searchTimer = setTimeout(() => {
+                    searchData(query);
+                }, 500);
+            } else if (query.length === 0) {
+                // Jika kosong, kembalikan ke data awal (50 item pertama)
+                // Kita reset pagination dan fetch ulang
+                currentPage = 0; // Assuming currentPage is defined globally or in window scope
+                fetchAndDisplayData();
+            }
+        });
+
+        async function searchData(query) {
+            // Assuming showLoading function exists elsewhere to show/hide a spinner
+            // showLoading(true); 
+            try {
+                // Search Langsung ke Database (Mencari di seluruh data)
+                const { data, error } = await supabaseClient
+                    .from(TABLE_NAME) // Use TABLE_NAME constant
+                    .select('*')
+                    .ilike('judul', `%${query}%`)
+                    .order('id', { ascending: false })
+                    .limit(50); // Batasi hasil pencarian 50 biar ringan
+
+                if (error) throw error;
+
+                if (data.length === 0) {
+                    // Tampilkan pesan tidak ditemukan
+                    daftarMasalahContainer.innerHTML = `
+                        <div class="alert alert-info text-center">
+                            Tidak ditemukan hasil untuk "${query}"
+                        </div>`;
+                } else {
+                    allDataCache = data; // Update data cache with search results
+                    renderDataList(data);
+                }
+            } catch (error) {
+                console.error('Error referencing search:', error);
+                showToast('Gagal mencari data: ' + error.message, 'danger'); // Use showToast
+            } finally {
+                // showLoading(false);
+            }
+        }
+
+        function renderDataList(list) {
+            daftarMasalahContainer.innerHTML = '';
+
+            if (list.length === 0) {
+                daftarMasalahContainer.innerHTML = '<div class="alert alert-info text-center">Tidak ada data ditemukan.</div>';
+                return;
+            }
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card mb-3 shadow-sm";
+
+                // Format tanggal
+                const date = item.timestamp ? new Date(item.timestamp).toLocaleDateString('id-ID') : '-';
+                // Cuplikan pertanyaan
+                const snippet = (item.pertanyaan || '').substring(0, 150) + '...';
+
+                const penulis = item.penulis || 'Admin';
+                let penulisBadge = `<span class="badge bg-secondary"><i class="fas fa-user me-1"></i> ${penulis}</span>`;
+                
+                // Menonjolkan penulis (Somebody) dengan badge warna kuning cerah
+                if (penulis.toLowerCase().includes('somebody')) {
+                    penulisBadge = `<span class="badge bg-warning text-dark border border-warning shadow-sm"><i class="fas fa-user-friends me-1"></i> ${penulis}</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="badge bg-primary me-2">${item.kategori || 'Tanpa Kategori'}</span>
+                                ${penulisBadge}
+                            </div>
+                            <small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${date}</small>
+                        </div>
+                        <h5 class="card-title text-success">${item.judul || 'Tanpa Judul'}</h5>
+                        <p class="card-text text-muted small">${snippet}</p>
+                        <div class="mt-3">
+                            <button class="btn btn-info btn-sm me-2" onclick="viewDetail('${item.id}')">
+                                <i class="fas fa-eye me-1"></i> Detail
+                            </button>
+                            <button class="btn btn-warning btn-sm me-2" onclick="startEdit('${item.id}')">
+                                <i class="fas fa-edit me-1"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="confirmDelete('${item.id}')">
+                                <i class="fas fa-trash-alt me-1"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+                daftarMasalahContainer.appendChild(card);
+            });
+        }
+
+        function renderCategorySummary(data) {
+            const counts = {};
+            let somebodyCount = 0;
+            data.forEach(item => {
+                const k = item.kategori || 'Lainnya';
+                counts[k] = (counts[k] || 0) + 1;
+
+                const penulis = item.penulis || '';
+                if (penulis.toLowerCase().includes('somebody')) {
+                    somebodyCount++;
+                }
+            });
+
+            // Total Card
+            let html = `
+                <div class="card bg-primary text-white ${currentFilter === 'all' ? 'active' : ''}" data-kategori="all" onclick="setFilter('all')">
+                    <div class="card-body">
+                        <h6 class="card-title mb-0"><i class="fas fa-database me-1"></i> Total</h6>
+                        <h4 class="mb-0">${data.length}</h4>
+                    </div>
+                </div>
+            `;
+
+            // Somebody Card (Warna kuning/warning yang menonjol)
+            const activeSomebodyClass = currentFilter === 'somebody' ? 'active' : '';
+            const somebodyStyle = currentFilter === 'somebody' 
+                ? 'style="background-color: #ffc107; color: #212529; font-weight: bold; border: 2px solid #e0a800;"' 
+                : 'class="bg-warning text-dark border border-warning"';
+            
+            html += `
+                <div class="card ${activeSomebodyClass}" data-kategori="somebody" ${somebodyStyle} onclick="setFilter('somebody')">
+                    <div class="card-body">
+                        <h6 class="card-title mb-0"><i class="fas fa-user-friends me-1"></i> (Somebody)</h6>
+                        <h4 class="mb-0">${somebodyCount}</h4>
+                    </div>
+                </div>
+            `;
+
+            // Sort categories by count
+            Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([kat, count]) => {
+                const activeClass = currentFilter === kat ? 'active' : '';
+                const style = currentFilter === kat ? 'style="background-color: #17a2b8; color: white;"' : 'class="bg-light text-dark"';
+                html += `
+                    <div class="card ${activeClass}" data-kategori="${kat}" ${style} onclick="setFilter('${kat}')">
+                        <div class="card-body">
+                            <h6 class="card-title mb-0">${kat}</h6>
+                            <h5 class="mb-0">${count}</h5>
+                        </div>
+                    </div>
+                 `;
+            });
+
+            categorySummaryContainer.innerHTML = html;
+        }
+
+        // Filter Logic
+        window.setFilter = (kategori) => {
+            currentFilter = kategori;
+            renderCategorySummary(allCategoriesCache); // Use full summary cache to maintain counts
+            renderDataList(filterData(allDataCache)); // Filter the preview list
+        };
+
+        searchInput.addEventListener('input', () => {
+            renderDataList(filterData(allDataCache));
+        });
+
+        // 3. EDIT
+        window.startEdit = (id) => {
+            const item = allDataCache.find(d => d.id === id);
+            if (!item) return;
+
+            docIdToEdit = id;
+            judulInput.value = item.judul || "";
+            deskripsiInput.value = item.deskripsi_masalah || "";
+            pertanyaanInput.value = item.pertanyaan || "";
+            jawabanInput.value = item.jawaban || "";
+            referensiInput.value = item.referensi || "";
+            kategoriInput.value = item.kategori || "";
+
+            // Bersihkan suffix (Admin) dari penulis untuk ditampilkan di input
+            let rawPenulis = item.penulis || "";
+            rawPenulis = rawPenulis.replace(' (Admin)', '').replace('(Admin)', '').trim();
+            penulisInput.value = (rawPenulis === 'Admin' ? '' : rawPenulis);
+
+            tambahBtn.innerHTML = '<i class="fas fa-edit me-2"></i> Perbarui Masalah';
+            formTitle.innerHTML = '<i class="fas fa-edit me-2"></i> Edit Masalah';
+            batalBtn.classList.remove("d-none");
+
+            window.scrollTo(0, 0);
+        };
+
+        batalBtn.addEventListener("click", resetForm);
+
+        // 4. DELETE
+        window.confirmDelete = (id) => {
+            docIdToDelete = id;
+            deleteConfirmModal.show();
+        };
+
+        confirmDeleteBtn.addEventListener("click", async () => {
+            if (!docIdToDelete) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from(TABLE_NAME)
+                    .delete()
+                    .eq('id', docIdToDelete);
+
+                if (error) throw error;
+
+                showToast("✅ Data berhasil dihapus.");
+                deleteConfirmModal.hide();
+                fetchAndDisplayData(); // Refresh list
+
+            } catch (err) {
+                console.error("Error deleting:", err);
+                showToast("❌ Gagal menghapus: " + err.message, "danger");
+            }
+        });
+
+        // 5. VIEW DETAIL
+        window.viewDetail = (id) => {
+            const item = allDataCache.find(d => d.id === id);
+            if (!item) return;
+
+            detailModalJudul.innerText = item.judul || "Tanpa Judul";
+            detailModalKategori.innerText = item.kategori || "Tanpa Kategori";
+            let cleanPenulis = item.penulis || 'Admin';
+            cleanPenulis = cleanPenulis.replace(' (Somebody)', '').replace('(Somebody)', '').trim();
+            if (cleanPenulis === '') cleanPenulis = 'Umum';
+            detailModalPenulis.innerText = `Ditulis oleh: ${cleanPenulis}`;
+
+            // Build Content HTML
+            let contentHtml = "";
+
+            if (item.deskripsi_masalah) {
+                contentHtml += `<div class="field-label">Deskripsi Masalah:</div>`;
+                contentHtml += `<div>${item.deskripsi_masalah}</div>`;
+            }
+
+            contentHtml += `<div class="field-label">Pertanyaan:</div>`;
+            contentHtml += `<div class="p-2 bg-white border rounded mb-2">${item.pertanyaan}</div>`;
+
+            contentHtml += `<div class="field-label">Jawaban:</div>`;
+            contentHtml += `<div class="p-2 bg-white border rounded mb-2">${item.jawaban}</div>`;
+
+            if (item.referensi) {
+                contentHtml += `<div class="field-label">Referensi:</div>`;
+                // Split lines for Arabic formatting
+                const lines = item.referensi.split('\n');
+                lines.forEach(line => {
+                    if (line.trim()) {
+                        contentHtml += `<div class="arabic-preview mb-1">${line}</div>`;
+                    } else {
+                        contentHtml += `<br>`;
+                    }
+                });
+            }
+
+            detailModalContent.innerHTML = contentHtml;
+
+            // Setup edit button in modal
+            modalEditBtn.onclick = () => {
+                detailModal.hide();
+                startEdit(id);
+            };
+
+            detailModal.show();
+        };
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Maktabah PPHM</title>
+    <link rel="icon" type="image/png" href="logo1.png">
+
+    <!-- Fonts: Poppins & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS & Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --blue-gradient: linear-gradient(135deg, #3a7bd5 0%, #3a6073 100%);
+            --purple-gradient: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%);
+            --dark-bg: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --card-hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background blobs */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(17, 153, 142, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(58, 123, 213, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            bottom: -150px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+            color: #f8fafc !important;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .nav-link {
+            color: #94a3b8 !important;
+            font-weight: 500;
+            padding: 0.5rem 1.2rem !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #38ef7d !important;
+            background: rgba(56, 239, 125, 0.08);
+        }
+
+        /* Hero / Header Section */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 1rem 2rem 1rem;
+        }
+
+        .top-logo {
+            max-height: 120px;
+            width: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-title {
+            font-weight: 800;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        /* Menu Grid */
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .menu-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-card.card-keputusan::before { background: var(--primary-gradient); }
+        .menu-card.card-rumusan::before { background: var(--blue-gradient); }
+        .menu-card.card-nadzom::before { background: var(--purple-gradient); }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-keputusan .icon-wrapper {
+            background: rgba(17, 153, 142, 0.15);
+            color: #38ef7d;
+        }
+
+        .card-rumusan .icon-wrapper {
+            background: rgba(58, 123, 213, 0.15);
+            color: #3a7bd5;
+        }
+
+        .card-nadzom .icon-wrapper {
+            background: rgba(127, 0, 255, 0.15);
+            color: #e100ff;
+        }
+
+        .card-title-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+        }
+
+        .card-description {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .card-stat {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .stat-value .spinner-border {
+            width: 1.2rem;
+            height: 1.2rem;
+            border-width: 0.18em;
+        }
+
+        .action-btn {
+            border-radius: 12px;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .card-keputusan .action-btn {
+            background: var(--primary-gradient);
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(56, 239, 125, 0.2);
+        }
+
+        .card-keputusan .action-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.3);
+        }
+
+        .card-rumusan .action-btn {
+            background: var(--blue-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(58, 123, 213, 0.2);
+        }
+
+        .card-rumusan .action-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 20px rgba(58, 123, 213, 0.3);
+        }
+
+        .card-nadzom .action-btn {
+            background: var(--purple-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(225, 0, 255, 0.2);
+        }
+
+        .card-nadzom .action-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 20px rgba(225, 0, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #38ef7d;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: #11998e;
+        }
+
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Unified Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="logo1.png" alt="Logo PPHM" class="d-inline-block align-top me-2" style="height: 35px; width: auto;" onerror="this.style.display='none'">
+                <span>Maktabah PPHM</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add_keputusan.html"><i class="fas fa-gavel me-1"></i> Keputusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add_rumusan.html"><i class="fas fa-file-alt me-1"></i> Rumusan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add_nadzom.html"><i class="fas fa-music me-1"></i> Nadzom & Doa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger fw-bold" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-1"></i> Keluar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Header Section -->
+    <div class="hero-section container">
+        <img src="logo1.png" alt="Logo PPHM" class="top-logo" onerror="this.src='https://placehold.co/120?text=PPHM'">
+        <h1 class="hero-title">Pusat Kendali Maktabah PPHM</h1>
+        <p class="hero-subtitle">Kelola hasil keputusan Bahtsul Masail, rumusan masalah keagamaan, serta kumpulan bacaan nadzom, wirid dan doa secara ringkas.</p>
+    </div>
+
+    <!-- Main Content Menu Grid -->
+    <div class="menu-container container">
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Manajemen Keputusan Card -->
+            <div class="col-md-4">
+                <div class="menu-card card-keputusan">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3 class="card-title-text">Hasil Keputusan</h3>
+                    <p class="card-description">
+                        Kelola data hasil keputusan Bahtsul Masail Lirboyo PPHM. Format mencakup judul, deskripsi masalah, pertanyaan, jawaban lengkap, dan referensi kitab Arab.
+                    </p>
+                    <div class="card-stat">
+                        <span class="stat-label">Jumlah Data</span>
+                        <span class="stat-value" id="count-keputusan">
+                            <div class="spinner-border text-success" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </span>
+                    </div>
+                    <a href="add_keputusan.html" class="action-btn">
+                        <span>Buka Manajemen</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Manajemen Rumusan Card -->
+            <div class="col-md-4">
+                <div class="menu-card card-rumusan">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="card-title-text">Rumusan Masalah</h3>
+                    <p class="card-description">
+                        Kelola data rumusan keagamaan yang mencakup judul, isi konten lengkap (gabungan tanya jawab dan kutipan Arab), kategori penulisan, dan penulis.
+                    </p>
+                    <div class="card-stat">
+                        <span class="stat-label">Jumlah Data</span>
+                        <span class="stat-value" id="count-rumusan">
+                            <div class="spinner-border text-info" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </span>
+                    </div>
+                    <a href="add_rumusan.html" class="action-btn">
+                        <span>Buka Manajemen</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Manajemen Nadzom Card -->
+            <div class="col-md-4">
+                <div class="menu-card card-nadzom">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="card-title-text">Nadzom & Doa</h3>
+                    <p class="card-description">
+                        Kelola kumpulan nadzom kitab, wirid, hizib, ratib, doa harian, dan teks sholawat yang ditulis menggunakan teks Arab berformat kaya (Rich Text) dan berpemisah bait.
+                    </p>
+                    <div class="card-stat">
+                        <span class="stat-label">Jumlah Data</span>
+                        <span class="stat-value" id="count-nadzom">
+                            <div class="spinner-border text-purple" role="status" style="color: #e100ff;">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </span>
+                    </div>
+                    <a href="add_nadzom.html" class="action-btn">
+                        <span>Buka Manajemen</span> <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Admin Maktabah PPHM. Hak Cipta Dilindungi.</p>
+            <p class="small mb-0">Dikembangkan untuk kemudahan manajemen konten keagamaan Lirboyo PPHM.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper & Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- KONFIGURASI SUPABASE ---
+        const supabaseUrl = 'https://fbeisnjgojpwsafcregm.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZWlzbmpnb2pwd3NhZmNyZWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4OTg0ODEsImV4cCI6MjA4MzQ3NDQ4MX0.g0WpM6yIe5cn1u4PScbbyfMLHrpsvacQsqVXhQ77tZY';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // DOM elements for stats
+        const countKeputusanEl = document.getElementById('count-keputusan');
+        const countRumusanEl = document.getElementById('count-rumusan');
+        const countNadzomEl = document.getElementById('count-nadzom');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Toast Helper
+        function showToast(message, type = 'success') {
+            const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+            const toastHtml = `
+                <div class="toast align-items-center text-white ${bgClass} border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+                    <div class="d-flex">
+                        <div class="toast-body fw-bold"><i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>`;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHtml;
+            toastContainer.appendChild(wrapper.firstElementChild);
+            const toast = new bootstrap.Toast(toastContainer.lastElementChild);
+            toast.show();
+            toastContainer.lastElementChild.addEventListener('hidden.bs.toast', function () {
+                this.remove();
+            });
+        }
+
+        // Fetch Row Counts
+        async function fetchStatistics() {
+            try {
+                // 1. Count Keputusan (lirboyo_menyangkal)
+                const { count: countKeputusan, error: errKeputusan } = await supabaseClient
+                    .from('lirboyo_menyangkal')
+                    .select('*', { count: 'exact', head: true });
+                
+                if (errKeputusan) throw errKeputusan;
+                countKeputusanEl.innerText = countKeputusan;
+
+                // 2. Count Rumusan (masalah)
+                const { count: countRumusan, error: errRumusan } = await supabaseClient
+                    .from('masalah')
+                    .select('*', { count: 'exact', head: true });
+                
+                if (errRumusan) throw errRumusan;
+                countRumusanEl.innerText = countRumusan;
+
+                // 3. Count Nadzom (bacaan)
+                const { count: countNadzom, error: errNadzom } = await supabaseClient
+                    .from('bacaan')
+                    .select('*', { count: 'exact', head: true });
+                
+                if (errNadzom) throw errNadzom;
+                countNadzomEl.innerText = countNadzom;
+
+            } catch (error) {
+                console.error("Error fetching statistics:", error);
+                showToast("Gagal memuat beberapa data statistik: " + error.message, "danger");
+                
+                // Fallbacks if failed
+                if (countKeputusanEl.innerHTML.includes('spinner')) countKeputusanEl.innerText = "-";
+                if (countRumusanEl.innerHTML.includes('spinner')) countRumusanEl.innerText = "-";
+                if (countNadzomEl.innerHTML.includes('spinner')) countNadzomEl.innerText = "-";
+            }
+        }
+
+        // Auth check
+        async function checkAuth() {
+            const { data: { session }, error } = await supabaseClient.auth.getSession();
+            if (error || !session || session.user.email !== 'mr2601078@gmail.com') {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Logout logic
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                await supabaseClient.auth.signOut();
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', async () => {
+            const authenticated = await checkAuth();
+            if (authenticated) {
+                fetchStatistics();
+            }
+        });
+    </script>
+</body>
+
+</html>

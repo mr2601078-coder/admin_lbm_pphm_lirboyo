@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="logo1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard Mobile - Maktabah PPHM</title>
+    <link rel="icon" type="image/png" href="logo1.png">
+
+    <!-- Fonts: Poppins & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS & Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --blue-gradient: linear-gradient(135deg, #3a7bd5 0%, #3a6073 100%);
+            --purple-gradient: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%);
+            --dark-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding-bottom: 85px;
+            /* Space for bottom nav */
+            overflow-x: hidden;
+        }
+
+        /* Header Mobile */
+        .mobile-header {
+            position: relative;
+            padding: 1.5rem 1rem 1rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .logout-btn-header {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .logout-btn-header:active {
+            transform: scale(0.9);
+        }
+
+        .mobile-logo {
+            max-height: 70px;
+            width: auto;
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+        }
+
+        .mobile-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mobile-subtitle {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 1.5rem 1rem 0.5rem 1rem;
+        }
+
+        .stat-card-mobile {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-card-mobile:active {
+            transform: scale(0.98);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-info-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card-keputusan .stat-icon {
+            background: rgba(17, 153, 142, 0.15);
+            color: #38ef7d;
+        }
+
+        .stat-card-rumusan .stat-icon {
+            background: rgba(58, 123, 213, 0.15);
+            color: #3a7bd5;
+        }
+
+        .stat-card-nadzom .stat-icon {
+            background: rgba(127, 0, 255, 0.15);
+            color: #e100ff;
+        }
+
+        .stat-details h4 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.15rem;
+            color: #ffffff;
+        }
+
+        .stat-details p {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .stat-badge {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 10px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .stat-badge .spinner-border {
+            width: 1rem;
+            height: 1rem;
+            border-width: 0.15em;
+        }
+
+        /* Quick Action Section */
+        .actions-section {
+            padding: 0 1rem;
+        }
+
+        .section-title-mobile {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .quick-action-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 1rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .quick-action-btn:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .quick-action-btn i.arrow-icon {
+            color: #64748b;
+            transition: transform 0.2s ease;
+        }
+
+        .quick-action-btn:active i.arrow-icon {
+            transform: translateX(4px);
+            color: #ffffff;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            width: 25%;
+            padding: 6px 0;
+            transition: all 0.2s ease;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        .bottom-nav-item.active {
+            color: #38ef7d;
+        }
+
+        /* Toast Container */
+        .toast-container {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Mobile -->
+    <div class="mobile-header">
+        <button class="logout-btn-header" id="logoutBtn" title="Keluar"><i class="fas fa-sign-out-alt"></i></button>
+        <img src="logo1.png" alt="Logo PPHM" class="mobile-logo" onerror="this.src='https://placehold.co/70?text=PPHM'">
+        <h1 class="mobile-title">SANTRI KYAI MAHRUS MENJAWAB</h1>
+        <p class="mobile-subtitle">SUPER ADMIN CIPUY</p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section container">
+        <h2 class="section-title-mobile"><i class="fas fa-chart-pie me-2"></i>Statistik Konten</h2>
+
+        <!-- Stat Keputusan -->
+        <a href="add_keputusan_mobile.html" class="stat-card-mobile stat-card-keputusan">
+            <div class="stat-info-left">
+                <div class="stat-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <div class="stat-details">
+                    <h4>Hasil Keputusan</h4>
+                    <p>Bahtsul Masail PPHM</p>
+                </div>
+            </div>
+            <div class="stat-badge" id="count-keputusan">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Stat Rumusan -->
+        <a href="add_rumusan_mobile.html" class="stat-card-mobile stat-card-rumusan">
+            <div class="stat-info-left">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-details">
+                    <h4>Rumusan Masalah</h4>
+                    <p>Tanya Jawab Keagamaan</p>
+                </div>
+            </div>
+            <div class="stat-badge" id="count-rumusan">
+                <div class="spinner-border text-info" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Stat Nadzom -->
+        <a href="add_nadzom_mobile.html" class="stat-card-mobile stat-card-nadzom">
+            <div class="stat-info-left">
+                <div class="stat-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="stat-details">
+                    <h4>Nadzom & Doa</h4>
+                    <p>Kumpulan Bacaan & Wirid</p>
+                </div>
+            </div>
+            <div class="stat-badge" id="count-nadzom">
+                <div class="spinner-border text-purple" role="status" style="color: #e100ff;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav">
+        <a href="index_mobile.html" class="bottom-nav-item active">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="add_keputusan_mobile.html" class="bottom-nav-item">
+            <i class="fas fa-gavel"></i>
+            <span>Keputusan</span>
+        </a>
+        <a href="add_rumusan_mobile.html" class="bottom-nav-item">
+            <i class="fas fa-file-alt"></i>
+            <span>Rumusan</span>
+        </a>
+        <a href="add_nadzom_mobile.html" class="bottom-nav-item">
+            <i class="fas fa-music"></i>
+            <span>Nadzom</span>
+        </a>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Bootstrap Bundle with Popper & Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- KONFIGURASI SUPABASE ---
+        const supabaseUrl = 'https://fbeisnjgojpwsafcregm.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZWlzbmpnb2pwd3NhZmNyZWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4OTg0ODEsImV4cCI6MjA4MzQ3NDQ4MX0.g0WpM6yIe5cn1u4PScbbyfMLHrpsvacQsqVXhQ77tZY';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        const countKeputusanEl = document.getElementById('count-keputusan');
+        const countRumusanEl = document.getElementById('count-rumusan');
+        const countNadzomEl = document.getElementById('count-nadzom');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Toast Helper
+        function showToast(message, type = 'success') {
+            const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+            const toastHtml = `
+                <div class="toast align-items-center text-white ${bgClass} border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+                    <div class="d-flex">
+                        <div class="toast-body"><i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>`;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHtml;
+            toastContainer.appendChild(wrapper.firstElementChild);
+            const toast = new bootstrap.Toast(toastContainer.lastElementChild);
+            toast.show();
+            toastContainer.lastElementChild.addEventListener('hidden.bs.toast', function () {
+                this.remove();
+            });
+        }
+
+        // Fetch Row Counts
+        async function fetchStatistics() {
+            try {
+                // 1. Count Keputusan (lirboyo_menyangkal)
+                const { count: countKeputusan, error: errKeputusan } = await supabaseClient
+                    .from('lirboyo_menyangkal')
+                    .select('*', { count: 'exact', head: true });
+
+                if (errKeputusan) throw errKeputusan;
+                countKeputusanEl.innerText = countKeputusan;
+
+                // 2. Count Rumusan (masalah)
+                const { count: countRumusan, error: errRumusan } = await supabaseClient
+                    .from('masalah')
+                    .select('*', { count: 'exact', head: true });
+
+                if (errRumusan) throw errRumusan;
+                countRumusanEl.innerText = countRumusan;
+
+                // 3. Count Nadzom (bacaan)
+                const { count: countNadzom, error: errNadzom } = await supabaseClient
+                    .from('bacaan')
+                    .select('*', { count: 'exact', head: true });
+
+                if (errNadzom) throw errNadzom;
+                countNadzomEl.innerText = countNadzom;
+
+            } catch (error) {
+                console.error("Error fetching statistics:", error);
+                showToast("Gagal memuat beberapa data statistik: " + error.message, "danger");
+
+                // Fallbacks if failed
+                if (countKeputusanEl.innerHTML.includes('spinner')) countKeputusanEl.innerText = "-";
+                if (countRumusanEl.innerHTML.includes('spinner')) countRumusanEl.innerText = "-";
+                if (countNadzomEl.innerHTML.includes('spinner')) countNadzomEl.innerText = "-";
+            }
+        }
+
+        // Auth check
+        async function checkAuth() {
+            const { data: { session }, error } = await supabaseClient.auth.getSession();
+            if (error || !session || session.user.email !== 'mr2601078@gmail.com') {
+                window.location.href = 'login_mobile.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Logout logic
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                await supabaseClient.auth.signOut();
+                window.location.href = 'login_mobile.html';
+            }
+        });
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../sw.js')
+                    .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+                    .catch(err => console.error('Service Worker registration failed:', err));
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', async () => {
+            const authenticated = await checkAuth();
+            if (authenticated) {
+                fetchStatistics();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Login Admin Mobile - Maktabah PPHM</title>
+    <link rel="icon" type="image/png" href="logo1.png">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --dark-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        /* Ambient Blobs */
+        .blob {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .blob-primary {
+            background: #11998e;
+            top: -50px;
+            right: -50px;
+        }
+
+        .blob-secondary {
+            background: #38ef7d;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Glass Login Card */
+        .login-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.25rem 1.75rem;
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-logo {
+            max-height: 85px;
+            width: auto;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+        }
+
+        .login-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-subtitle {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        /* Input Styles */
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .input-group-custom label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            color: #64748b;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .input-control {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px 14px 10px 42px;
+            color: #f8fafc;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: #38ef7d;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(56, 239, 125, 0.15);
+        }
+
+        .input-control:focus + i {
+            color: #38ef7d;
+        }
+
+        /* Button style */
+        .btn-login {
+            background: var(--primary-gradient);
+            color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            padding: 11px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(56, 239, 125, 0.2);
+            margin-top: 1.5rem;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(56, 239, 125, 0.1);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Toast Container */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blob blob-primary"></div>
+    <div class="blob blob-secondary"></div>
+
+    <div class="login-card">
+        <!-- Logo -->
+        <img src="logo1.png" alt="Logo PPHM" class="mobile-logo" onerror="this.src='https://placehold.co/85?text=PPHM'">
+        <h1 class="login-title">MAKTABAH PPHM</h1>
+        <p class="login-subtitle">Silakan masuk menggunakan email admin Anda</p>
+
+        <!-- Form -->
+        <div class="input-group-custom">
+            <label for="email">Email Admin</label>
+            <div class="input-wrapper">
+                <input type="email" id="email" class="input-control" value="mr2601078@gmail.com" placeholder="nama@email.com">
+                <i class="fas fa-envelope"></i>
+            </div>
+        </div>
+
+        <div class="input-group-custom">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+                <input type="password" id="password" class="input-control" placeholder="••••••••" required>
+                <i class="fas fa-lock"></i>
+            </div>
+        </div>
+
+        <button id="loginBtn" class="btn-login">
+            <i class="fas fa-sign-in-alt me-2"></i>Masuk ke Dashboard
+        </button>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- SDK & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- KONFIGURASI SUPABASE ---
+        const supabaseUrl = 'https://fbeisnjgojpwsafcregm.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZWlzbmpnb2pwd3NhZmNyZWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4OTg0ODEsImV4cCI6MjA4MzQ3NDQ4MX0.g0WpM6yIe5cn1u4PScbbyfMLHrpsvacQsqVXhQ77tZY';
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const toastContainer = document.getElementById('toast-container');
+
+        // Toast Helper
+        function showToast(message, type = 'success') {
+            const bgClass = type === 'success' ? 'bg-success' : 'bg-danger';
+            const toastHtml = `
+                <div class="toast align-items-center text-white ${bgClass} border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+                    <div class="d-flex">
+                        <div class="toast-body"><i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>`;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHtml;
+            toastContainer.appendChild(wrapper.firstElementChild);
+            const toast = new bootstrap.Toast(toastContainer.lastElementChild);
+            toast.show();
+            toastContainer.lastElementChild.addEventListener('hidden.bs.toast', function () {
+                this.remove();
+            });
+        }
+
+        // Login Handler
+        loginBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                showToast("Email dan password wajib diisi!", "danger");
+                return;
+            }
+
+            if (email !== 'mr2601078@gmail.com') {
+                showToast("Hanya email admin mr2601078@gmail.com yang diperbolehkan masuk!", "danger");
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menghubungkan...';
+
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                showToast("Login Berhasil! Mengalihkan ke dashboard...", "success");
+                setTimeout(() => {
+                    window.location.href = 'index_mobile.html';
+                }, 1000);
+
+            } catch (err) {
+                console.error("Login error:", err);
+                showToast(err.message || "Gagal masuk. Periksa kembali email & password.", "danger");
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Masuk ke Dashboard';
+            }
+        });
+
+        // Enter Key submit
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+
+        // Quick Auth Session Check
+        async function checkSession() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session && session.user.email === 'mr2601078@gmail.com') {
+                window.location.href = 'index_mobile.html';
+            }
+        }
+        window.addEventListener('DOMContentLoaded', checkSession);
+    </script>
+</body>
+
+</html>

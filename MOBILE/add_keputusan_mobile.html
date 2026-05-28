@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="apple-touch-icon" href="logo1.png">
+    <link rel="icon" type="image/png" href="logo1.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Keputusan Mobile - Maktabah PPHM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        /* Gaya Global */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding-top: 0;
+            padding-bottom: 85px; /* space for bottom nav */
+        }
+
+        #dashboard-page {
+            flex-grow: 1;
+        }
+
+        .top-logo {
+            display: block;
+            margin: 15px auto;
+            max-height: 70px;
+            width: auto;
+        }
+
+        .container-fluid {
+            max-width: 100%;
+            background-color: #ffffff;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 1.25rem;
+            margin-top: 0;
+            margin-bottom: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Typography dan Form */
+        h2 {
+            color: #007bff;
+            font-weight: 700;
+            font-size: 1.35rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            border-radius: 8px;
+            font-weight: bold;
+            padding: 10px 20px;
+        }
+
+        .card {
+            border-radius: 10px;
+        }
+
+        .badge {
+            font-size: 0.7em;
+            font-weight: 600;
+            padding: 0.4em 0.7em;
+            border-radius: 8px;
+        }
+
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+        }
+
+        #toast-container {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            left: 15px;
+            z-index: 1050;
+        }
+
+        .toast-body {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Category Summary */
+        .category-summary {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 10px;
+            justify-content: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-summary .card {
+            flex: 0 0 130px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .category-summary .card-body {
+            padding: 0.75rem 0.4rem;
+        }
+
+        .category-summary .card h6 {
+            font-size: 0.7rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .category-summary .card h5 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Active State Styles */
+        .category-summary .card[data-kategori="all"].active {
+            background-color: #007bff !important;
+            color: white !important;
+        }
+
+        .category-summary .card:not([data-kategori="all"]).active {
+            background-color: #17a2b8 !important;
+            color: white !important;
+        }
+
+        /* Gaya Khusus untuk Teks Arab */
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .arabic-preview {
+            font-family: 'Amiri', serif;
+            font-size: 1rem;
+            direction: rtl;
+            text-align: right;
+            color: #28a745;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            width: 25%;
+            padding: 6px 0;
+            transition: all 0.2s ease;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        .bottom-nav-item.active {
+            color: #38ef7d;
+        }
+
+        /* Mobile Tab Bar */
+        .nav-tabs-mobile {
+            display: flex;
+            background: #e9ecef;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 1.25rem;
+            border: 1px solid #dee2e6;
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: #007bff;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="dashboard-page">
+        <!-- Logo -->
+        <img src="logo1.png" alt="Logo PPHM" class="top-logo">
+
+        <div class="container-fluid">
+            
+            <!-- Tab Navigation Mobile -->
+            <div class="nav-tabs-mobile">
+                <button class="tab-btn active" id="tab-input-btn">
+                    <i class="fas fa-edit"></i> Input Data
+                </button>
+                <button class="tab-btn" id="tab-list-btn">
+                    <i class="fas fa-list"></i> Daftar Data
+                </button>
+            </div>
+
+            <!-- TAB 1: FORM INPUT -->
+            <div id="form-container-mobile">
+                <h2 class="mb-3 text-center" id="form-title"><i class="fas fa-edit me-2"></i> Tambah Hasil Keputusan</h2>
+
+                <div id="form-tambah-edit" class="p-3 border rounded shadow-sm mb-4">
+                    <!-- 1. JUDUL -->
+                    <div class="mb-3">
+                        <label for="judul" class="form-label"><i class="fas fa-book me-2 text-primary"></i> Judul</label>
+                        <input type="text" id="judul" class="form-control" placeholder="Contoh: Hukum Membawa Zam-Zam Ke Kamar Hotel" required />
+                    </div>
+
+                    <!-- 2. DESKRIPSI (Opsional) -->
+                    <div class="mb-3">
+                        <label for="deskripsiMasalah" class="form-label">
+                            <i class="fas fa-file-alt me-2 text-primary"></i> Deskripsi Masalah (Opsional)
+                        </label>
+                        <textarea id="deskripsiMasalah" class="form-control" rows="2" placeholder="Penjelasan detail atau konteks masalah..."></textarea>
+                    </div>
+
+                    <!-- 3. PERTANYAAN -->
+                    <div class="mb-3">
+                        <label for="pertanyaan" class="form-label"><i class="fas fa-question-circle me-2 text-primary"></i> Pertanyaan</label>
+                        <textarea id="pertanyaan" class="form-control" rows="3" placeholder="Tuliskan pertanyaan utama..." required></textarea>
+                    </div>
+
+                    <!-- 4. JAWABAN -->
+                    <div class="mb-3">
+                        <label for="jawaban" class="form-label"><i class="fas fa-check-circle me-2 text-primary"></i> Jawaban</label>
+                        <textarea id="jawaban" class="form-control" rows="4" placeholder="Tulis jawaban permasalahan di sini..." required></textarea>
+                    </div>
+
+                    <!-- 5. REFERENSI (Arab) -->
+                    <div class="mb-3">
+                        <label for="referensi" class="form-label"><i class="fas fa-book-reader me-2 text-primary"></i> Referensi (Teks Arab)</label>
+                        <textarea id="referensi" class="form-control arabic-text" rows="4" placeholder="اكتب المراجع من الكتب هنا..."></textarea>
+                    </div>
+
+                    <!-- 6. PENULIS (Opsional) -->
+                    <div class="mb-3">
+                        <label for="penulis" class="form-label"><i class="fas fa-user-edit me-2 text-primary"></i> Penulis (Opsional)</label>
+                        <input type="text" id="penulis" class="form-control" placeholder="Contoh: Nama Anda, default: Admin" />
+                    </div>
+
+                    <!-- 7. KATEGORI -->
+                    <div class="mb-3">
+                        <label for="kategori" class="form-label"><i class="fas fa-tags me-2 text-primary"></i> Kategori</label>
+                        <select id="kategori" class="form-select" required>
+                            <option value="">-- Pilih Kategori --</option>
+                            <optgroup label="AL-QUR'AN">
+                                <option value="SEPUTAR AL-QUR'AN">📖 SEPUTAR AL-QUR'AN</option>
+                                <option value="TAJWID">🔍 TAJWID</option>
+                                <option value="TAFSIR">📚 TAFSIR</option>
+                            </optgroup>
+                            <option value="AL-QUR'AN">📜 AL-QUR'AN</option>
+                            <option value="AL-HADIST">📜 AL-HADIST</option>
+                            <option value="AQIDAH">🌟 AQIDAH</option>
+                            <option value="HIBAH">🌟 HIBAH</option>
+                            <option value="ZAKAT">🌟 ZAKAT</option>
+                            <option value="BUSANA">🤝 BUSANA</option>
+                            <option value="KEPERCAYAAN DAN MITOS">🌟 KEPERCAYAAN DAN MITOS</option>
+                            <option value="JIHAD"> JIHAD</option>
+                            <option value="SOSIAL">🌟 SOSIAL</option>
+                            <option value="KEDOKTERAN">🌟 KEDOKTERAN</option>
+                            <option value="GHOSOB">🌟 GHOSOB</option>
+                            <option value="FATHUL QORIB PPHM">📒 FATHUL QORIB PPHM</option>
+                            <option value="HASIL KEPUTUSAN">📗 HASIL KEPUTUSAN</option>
+                            <option value="BMK PPHM">📘 BMK PPHM</option>
+                            <option value="KUMPULAN RUSEM">📝 KUMPULAN RUSEM</option>
+                            <option value="THAHARAH">💧 THAHARAH</option>
+                            <option value="SHALAT">🕌 SHALAT</option>
+                            <option value="ZAKAT INFAQ SHODAQOH">💰 ZAKAT INFAQ SHODAQOH</option>
+                            <option value="PUASA">🌙 PUASA</option>
+                            <option value="HAJI">🕋 HAJI</option>
+                            <option value="MU'AMALAH">🤝 MU'AMALAH</option>
+                            <option value="MUNAKAHAT">💍 MUNAKAHAT</option>
+                            <option value="KELUARGA">👨‍👩‍👧‍👦 KELUARGA</option>
+                            <option value="MUSLIMAH">🧕 MUSLIMAH</option>
+                            <option value="JANAZAH">⚰️ JANAZAH</option>
+                            <option value="MAWARITS">⚖️ MAWARITS</option>
+                            <option value="WAQAF">🎁 WAQAF</option>
+                            <option value="MAKANAN & MINUMAN">🍽️ MAKANAN & MINUMAN</option>
+                            <option value="UDHKHIYYAH">🐑 UDHKHIYYAH</option>
+                            <option value="HEWAN">🐾 HEWAN</option>
+                            <option value="SUMPAH & NADZAR">🤞 SUMPAH & NADZAR</option>
+                            <option value="JINAYAT">⚔️ JINAYAT</option>
+                            <option value="KONTEMPORER">🌐 KONTEMPORER</option>
+                            <option value="USHUL FIQIH">🧠 USHUL FIQIH</option>
+                            <option value="SIYASAH & KEBANGSAAN">🏛️ SIYASAH & KEBANGSAAN</option>
+                            <option value="ADAB DAN AKHLAQ">😇 ADAB DAN AKHLAQ</option>
+                            <option value="TASHAWUF">🧘 TASHAWUF</option>
+                            <option value="DOA WIRID SHOLAWAT & DZIKIR">🤲 DOA WIRID SHOLAWAT & DZIKIR</option>
+                            <option value="FADHOILUL A'MAAL">⭐ FADHOILUL A'MAAL</option>
+                            <option value="TARIKH">⏳ TARIKH</option>
+                            <option value="KITAB KUNING">📖 KITAB KUNING</option>
+                            <option value="MAKALAH ASWAJA">📰 MAKALAH ASWAJA</option>
+                            <option value="HIKMAH">💡 HIKMAH</option>
+                            <option value="ILMU ALAT">🛠️ ILMU ALAT</option>
+                            <optgroup label="SERBA SERBI">
+                                <option value="MAKAN">🍎 MAKAN</option>
+                                <option value="MINUM">☕ MINUM</option>
+                                <option value="SERBA SERBI LAIN">❓ SERBA SERBI LAIN</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button id="tambahBtn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save me-2"></i> Simpan
+                        </button>
+                        <button id="batalBtn" class="btn btn-secondary btn-lg d-none">
+                            <i class="fas fa-times me-2"></i> Batal Edit
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: DAFTAR DATA -->
+            <div id="masalah-section" style="display: none;">
+                <h2 class="mb-3 text-center"><i class="fas fa-list-alt me-2"></i> Daftar Hasil Keputusan</h2>
+
+                <!-- Category summary slider -->
+                <div id="category-summary" class="category-summary"></div>
+
+                <div class="mb-3">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Cari berdasarkan judul, pertanyaan, kategori..." />
+                </div>
+
+                <div id="daftar-masalah-container">
+                    <div class="spinner-container">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav">
+        <a href="index_mobile.html" class="bottom-nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="add_keputusan_mobile.html" class="bottom-nav-item active">
+            <i class="fas fa-gavel"></i>
+            <span>Keputusan</span>
+        </a>
+        <a href="add_rumusan_mobile.html" class="bottom-nav-item">
+            <i class="fas fa-file-alt"></i>
+            <span>Rumusan</span>
+        </a>
+        <a href="add_nadzom_mobile.html" class="bottom-nav-item">
+            <i class="fas fa-music"></i>
+            <span>Nadzom</span>
+        </a>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal Hapus -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered mx-3">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteConfirmModalLabel">Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="fas fa-exclamation-triangle text-danger mb-3" style="font-size: 2.5rem;"></i>
+                    <p>Apakah Anda yakin ingin menghapus data ini secara permanen?</p>
+                    <input type="hidden" id="deleteId" value="">
+                </div>
+                <div class="modal-footer justify-content-center border-0 pt-0">
+                    <button type="button" class="btn btn-secondary w-40" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger w-40" id="confirmDeleteBtn">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="detailModalLabel"><i class="fas fa-eye me-2"></i> Detail</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-3">
+                    <h4 id="detailModalJudul" class="text-primary mb-3" style="font-size: 1.15rem; font-weight: 700;">Judul Masalah</h4>
+                    <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                        <span class="badge bg-info" id="detailModalKategori">Kategori</span>
+                        <span class="text-muted small" id="detailModalPenulis">Ditulis oleh: Admin</span>
+                    </div>
+                    <div id="detailModalContent" class="p-3 bg-light border rounded" style="font-size: 0.9rem;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-warning" id="modalEditBtn"><i class="fas fa-edit me-1"></i> Edit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // --- KONFIGURASI SUPABASE ---
+        const supabaseUrl = 'https://fbeisnjgojpwsafcregm.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZWlzbmpnb2pwd3NhZmNyZWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4OTg0ODEsImV4cCI6MjA4MzQ3NDQ4MX0.g0WpM6yIe5cn1u4PScbbyfMLHrpsvacQsqVXhQ77tZY'
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey)
+
+        // Auth Check
+        async function checkAuth() {
+            const { data: { session }, error } = await supabaseClient.auth.getSession();
+            if (error || !session || session.user.email !== 'mr2601078@gmail.com') {
+                window.location.href = 'login_mobile.html';
+            }
+        }
+        checkAuth();
+
+        const TABLE_NAME = "lirboyo_menyangkal";
+
+        // --- DOM Elements ---
+        const judulInput = document.getElementById("judul");
+        const deskripsiInput = document.getElementById("deskripsiMasalah");
+        const pertanyaanInput = document.getElementById("pertanyaan");
+        const jawabanInput = document.getElementById("jawaban");
+        const referensiInput = document.getElementById("referensi");
+        const penulisInput = document.getElementById("penulis");
+        const kategoriInput = document.getElementById("kategori");
+
+        const tambahBtn = document.getElementById("tambahBtn");
+        const batalBtn = document.getElementById("batalBtn");
+        const formTitle = document.getElementById("form-title");
+        const masalahSection = document.getElementById("masalah-section");
+        const formContainerMobile = document.getElementById("form-container-mobile");
+        const daftarMasalahContainer = document.getElementById("daftar-masalah-container");
+        const searchInput = document.getElementById("searchInput");
+        const categorySummaryContainer = document.getElementById("category-summary");
+        const toastContainer = document.getElementById("toast-container");
+
+        // Mobile Tabs
+        const tabInputBtn = document.getElementById("tab-input-btn");
+        const tabListBtn = document.getElementById("tab-list-btn");
+
+        // Modal
+        const deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
+        const detailModalJudul = document.getElementById("detailModalJudul");
+        const detailModalKategori = document.getElementById("detailModalKategori");
+        const detailModalPenulis = document.getElementById("detailModalPenulis");
+        const detailModalContent = document.getElementById("detailModalContent");
+        const modalEditBtn = document.getElementById("modalEditBtn");
+
+        // State Vars
+        let docIdToEdit = null;
+        let docIdToDelete = null;
+        let allDataCache = [];
+        let allCategoriesCache = [];
+        let currentFilter = 'all';
+        let isDataLoaded = false;
+
+        // Mobile Tab switching
+        tabInputBtn.addEventListener('click', () => switchTab('input'));
+        tabListBtn.addEventListener('click', () => switchTab('list'));
+
+        function switchTab(target) {
+            if (target === 'input') {
+                tabInputBtn.classList.add('active');
+                tabListBtn.classList.remove('active');
+                formContainerMobile.style.display = 'block';
+                masalahSection.style.display = 'none';
+            } else {
+                tabListBtn.classList.add('active');
+                tabInputBtn.classList.remove('active');
+                formContainerMobile.style.display = 'none';
+                masalahSection.style.display = 'block';
+                
+                // Fetch data automatically when switching to list tab for the first time
+                if (!isDataLoaded) {
+                    fetchAndDisplayData();
+                }
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // --- UTILS ---
+        async function fetchAllCategories() {
+            let allCategories = [];
+            let from = 0;
+            const step = 999;
+            let more = true;
+
+            while (more) {
+                const { data, error } = await supabaseClient
+                    .from(TABLE_NAME)
+                    .select('kategori, penulis')
+                    .range(from, from + step);
+
+                if (error) throw error;
+
+                if (data.length > 0) {
+                    allCategories = allCategories.concat(data);
+                    from += data.length;
+                    if (data.length < step) more = false;
+                } else {
+                    more = false;
+                }
+            }
+            return allCategories;
+        }
+
+        function showToast(message, type = 'success') {
+            const toastHtml = `
+                <div class="toast align-items-center text-white bg-${type} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+                    <div class="d-flex">
+                        <div class="toast-body">${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>`;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = toastHtml;
+            toastContainer.appendChild(wrapper.firstElementChild);
+            new bootstrap.Toast(toastContainer.lastElementChild).show();
+        }
+
+        function resetForm() {
+            judulInput.value = "";
+            deskripsiInput.value = "";
+            pertanyaanInput.value = "";
+            jawabanInput.value = "";
+            referensiInput.value = "";
+            kategoriInput.value = "";
+            penulisInput.value = "";
+
+            docIdToEdit = null;
+            tambahBtn.innerHTML = '<i class="fas fa-save me-2"></i> Simpan';
+            formTitle.innerHTML = '<i class="fas fa-edit me-2"></i> Tambah Hasil Keputusan';
+            batalBtn.classList.add("d-none");
+            window.scrollTo(0, 0);
+        }
+
+        // --- CRUD OPERATIONS ---
+        tambahBtn.addEventListener("click", async () => {
+            const judul = judulInput.value.trim();
+            const deskrispi = deskripsiInput.value.trim();
+            const pertanyaan = pertanyaanInput.value.trim();
+            const jawaban = jawabanInput.value.trim();
+            const referensi = referensiInput.value.trim();
+            const kategori = kategoriInput.value;
+            let penulis = penulisInput.value.trim();
+
+            if (!judul || !pertanyaan || !jawaban || !kategori) {
+                showToast("⚠️ Harap isi semua kolom wajib (Judul, Pertanyaan, Jawaban, Kategori).", "warning");
+                return;
+            }
+
+            const finalPenulis = penulis ? `${penulis} (Admin)` : 'Admin';
+
+            const payload = {
+                judul: judul,
+                deskripsi_masalah: deskrispi,
+                pertanyaan: pertanyaan,
+                jawaban: jawaban,
+                referensi: referensi,
+                kategori: kategori,
+                penulis: finalPenulis,
+                timestamp: new Date().toISOString()
+            };
+
+            tambahBtn.disabled = true;
+            tambahBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Menyimpan...';
+
+            try {
+                let error;
+                if (docIdToEdit) {
+                    const { error: err } = await supabaseClient
+                        .from(TABLE_NAME)
+                        .update(payload)
+                        .eq('id', docIdToEdit);
+                    error = err;
+                } else {
+                    const { error: err } = await supabaseClient
+                        .from(TABLE_NAME)
+                        .insert([payload]);
+                    error = err;
+                }
+
+                if (error) throw error;
+
+                showToast(docIdToEdit ? "✅ Data berhasil diperbarui!" : "✅ Data berhasil ditambahkan!");
+                resetForm();
+                isDataLoaded = false; // Reset flag to trigger reload next time user visits list
+                switchTab('input'); // Switch back to input/main tab after saving
+
+            } catch (err) {
+                console.error("Error saving data:", err);
+                showToast("❌ Gagal menyimpan data: " + err.message, "danger");
+            } finally {
+                tambahBtn.disabled = false;
+                tambahBtn.innerHTML = docIdToEdit ? '<i class="fas fa-save me-2"></i> Perbarui' : '<i class="fas fa-save me-2"></i> Simpan';
+            }
+        });
+
+        async function fetchAndDisplayData() {
+            daftarMasalahContainer.innerHTML = `
+                <div class="spinner-container">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>`;
+
+            try {
+                const summaryPromise = fetchAllCategories();
+                const listPromise = supabaseClient
+                    .from(TABLE_NAME)
+                    .select('*')
+                    .order('timestamp', { ascending: false })
+                    .limit(50);
+
+                const listResult = await listPromise;
+                const summaryData = await summaryPromise;
+
+                if (listResult.error) throw listResult.error;
+
+                allCategoriesCache = summaryData || [];
+                allDataCache = listResult.data || [];
+
+                renderCategorySummary(allCategoriesCache);
+                renderDataList(filterData(allDataCache));
+                isDataLoaded = true;
+
+            } catch (err) {
+                console.error("Error fetching data:", err);
+                showToast("❌ Gagal mengambil data: " + err.message, "danger");
+                daftarMasalahContainer.innerHTML = '<div class="alert alert-danger text-center">Gagal memuat data.</div>';
+            }
+        }
+
+        function filterData(data) {
+            let filtered = data;
+            if (currentFilter === 'somebody') {
+                filtered = filtered.filter(item => (item.penulis || '').toLowerCase().includes('somebody'));
+            } else if (currentFilter !== 'all') {
+                filtered = filtered.filter(item => item.kategori === currentFilter);
+            }
+            return filtered;
+        }
+
+        // --- PENCARIAN SERVER-SIDE ---
+        let searchTimer;
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim();
+            clearTimeout(searchTimer);
+
+            if (query.length > 2) {
+                searchTimer = setTimeout(() => {
+                    searchData(query);
+                }, 500);
+            } else if (query.length === 0) {
+                fetchAndDisplayData();
+            }
+        });
+
+        async function searchData(query) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from(TABLE_NAME)
+                    .select('*')
+                    .ilike('judul', `%${query}%`)
+                    .order('id', { ascending: false })
+                    .limit(50);
+
+                if (error) throw error;
+
+                if (data.length === 0) {
+                    daftarMasalahContainer.innerHTML = `
+                        <div class="alert alert-info text-center">
+                            Tidak ditemukan hasil untuk "${query}"
+                        </div>`;
+                } else {
+                    allDataCache = data;
+                    renderDataList(data);
+                }
+            } catch (error) {
+                console.error('Error referencing search:', error);
+                showToast('Gagal mencari data: ' + error.message, 'danger');
+            }
+        }
+
+        function renderDataList(list) {
+            daftarMasalahContainer.innerHTML = '';
+
+            if (list.length === 0) {
+                daftarMasalahContainer.innerHTML = '<div class="alert alert-info text-center">Tidak ada data ditemukan.</div>';
+                return;
+            }
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card mb-3 shadow-sm";
+
+                const date = item.timestamp ? new Date(item.timestamp).toLocaleDateString('id-ID') : '-';
+                const snippet = (item.pertanyaan || '').substring(0, 80) + '...';
+
+                const penulis = item.penulis || 'Admin';
+                let penulisBadge = `<span class="badge bg-secondary"><i class="fas fa-user me-1"></i> ${penulis}</span>`;
+                
+                if (penulis.toLowerCase().includes('somebody')) {
+                    penulisBadge = `<span class="badge bg-warning text-dark border border-warning shadow-sm"><i class="fas fa-user-friends me-1"></i> ${penulis}</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="badge bg-primary me-1 mb-1 d-inline-block">${item.kategori || 'Tanpa Kategori'}</span>
+                                ${penulisBadge}
+                            </div>
+                            <small class="text-muted text-nowrap">${date}</small>
+                        </div>
+                        <h5 class="card-title text-success" style="font-size: 0.95rem; font-weight: 700;">${item.judul || 'Tanpa Judul'}</h5>
+                        <p class="card-text text-muted small mb-2">${snippet}</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-info btn-sm flex-fill" onclick="viewDetail('${item.id}')">
+                                <i class="fas fa-eye"></i> Detail
+                            </button>
+                            <button class="btn btn-warning btn-sm" onclick="startEdit('${item.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="confirmDelete('${item.id}')">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                daftarMasalahContainer.appendChild(card);
+            });
+        }
+
+        function renderCategorySummary(data) {
+            const counts = {};
+            let somebodyCount = 0;
+            data.forEach(item => {
+                const k = item.kategori || 'Lainnya';
+                counts[k] = (counts[k] || 0) + 1;
+
+                const penulis = item.penulis || '';
+                if (penulis.toLowerCase().includes('somebody')) {
+                    somebodyCount++;
+                }
+            });
+
+            let html = `
+                <div class="card bg-primary text-white ${currentFilter === 'all' ? 'active' : ''}" data-kategori="all" onclick="setFilter('all')">
+                    <div class="card-body">
+                        <h6 class="mb-1"><i class="fas fa-database me-1"></i> Total</h6>
+                        <h5>${data.length}</h5>
+                    </div>
+                </div>
+            `;
+
+            const activeSomebodyClass = currentFilter === 'somebody' ? 'active' : '';
+            const somebodyStyle = currentFilter === 'somebody' 
+                ? 'style="background-color: #ffc107; color: #212529; font-weight: bold; border: 2px solid #e0a800;"' 
+                : 'class="bg-warning text-dark border border-warning"';
+            
+            html += `
+                <div class="card ${activeSomebodyClass}" data-kategori="somebody" ${somebodyStyle} onclick="setFilter('somebody')">
+                    <div class="card-body">
+                        <h6 class="mb-1"><i class="fas fa-user-friends me-1"></i> (Somebody)</h6>
+                        <h5>${somebodyCount}</h5>
+                    </div>
+                </div>
+            `;
+
+            Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([kat, count]) => {
+                const activeClass = currentFilter === kat ? 'active' : '';
+                const style = currentFilter === kat ? 'style="background-color: #17a2b8; color: white;"' : 'class="bg-light text-dark"';
+                html += `
+                    <div class="card ${activeClass}" data-kategori="${kat}" ${style} onclick="setFilter('${kat}')">
+                        <div class="card-body">
+                            <h6 class="mb-1">${kat}</h6>
+                            <h5>${count}</h5>
+                        </div>
+                    </div>
+                 `;
+            });
+
+            categorySummaryContainer.innerHTML = html;
+        }
+
+        window.setFilter = (kategori) => {
+            currentFilter = kategori;
+            renderCategorySummary(allCategoriesCache);
+            renderDataList(filterData(allDataCache));
+        };
+
+        // 3. EDIT
+        window.startEdit = (id) => {
+            const item = allDataCache.find(d => d.id === id);
+            if (!item) return;
+
+            docIdToEdit = id;
+            judulInput.value = item.judul || "";
+            deskripsiInput.value = item.deskripsi_masalah || "";
+            pertanyaanInput.value = item.pertanyaan || "";
+            jawabanInput.value = item.jawaban || "";
+            referensiInput.value = item.referensi || "";
+            kategoriInput.value = item.kategori || "";
+
+            let rawPenulis = item.penulis || "";
+            rawPenulis = rawPenulis.replace(' (Admin)', '').replace('(Admin)', '').trim();
+            penulisInput.value = (rawPenulis === 'Admin' ? '' : rawPenulis);
+
+            tambahBtn.innerHTML = '<i class="fas fa-edit me-2"></i> Perbarui';
+            formTitle.innerHTML = '<i class="fas fa-edit me-2"></i> Edit Keputusan';
+            batalBtn.classList.remove("d-none");
+
+            // Switch to input tab to edit
+            switchTab('input');
+        };
+
+        batalBtn.addEventListener("click", resetForm);
+
+        // 4. DELETE
+        window.confirmDelete = (id) => {
+            docIdToDelete = id;
+            deleteConfirmModal.show();
+        };
+
+        confirmDeleteBtn.addEventListener("click", async () => {
+            if (!docIdToDelete) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from(TABLE_NAME)
+                    .delete()
+                    .eq('id', docIdToDelete);
+
+                if (error) throw error;
+
+                showToast("✅ Data berhasil dihapus.");
+                deleteConfirmModal.hide();
+                fetchAndDisplayData();
+
+            } catch (err) {
+                console.error("Error deleting:", err);
+                showToast("❌ Gagal menghapus: " + err.message, "danger");
+            }
+        });
+
+        // 5. VIEW DETAIL
+        window.viewDetail = (id) => {
+            const item = allDataCache.find(d => d.id === id);
+            if (!item) return;
+
+            detailModalJudul.innerText = item.judul || "Tanpa Judul";
+            detailModalKategori.innerText = item.kategori || "Tanpa Kategori";
+            let cleanPenulis = item.penulis || 'Admin';
+            cleanPenulis = cleanPenulis.replace(' (Somebody)', '').replace('(Somebody)', '').trim();
+            if (cleanPenulis === '') cleanPenulis = 'Umum';
+            detailModalPenulis.innerText = `Ditulis oleh: ${cleanPenulis}`;
+
+            let contentHtml = "";
+
+            if (item.deskripsi_masalah) {
+                contentHtml += `<div class="field-label font-weight-bold mt-2">Deskripsi Masalah:</div>`;
+                contentHtml += `<div class="p-2 border bg-white rounded mb-2">${item.deskripsi_masalah}</div>`;
+            }
+
+            contentHtml += `<div class="field-label font-weight-bold mt-2">Pertanyaan:</div>`;
+            contentHtml += `<div class="p-2 bg-white border rounded mb-2">${item.pertanyaan}</div>`;
+
+            contentHtml += `<div class="field-label font-weight-bold mt-2">Jawaban:</div>`;
+            contentHtml += `<div class="p-2 bg-white border rounded mb-2">${item.jawaban}</div>`;
+
+            if (item.referensi) {
+                contentHtml += `<div class="field-label font-weight-bold mt-2">Referensi:</div>`;
+                const lines = item.referensi.split('\n');
+                lines.forEach(line => {
+                    if (line.trim()) {
+                        contentHtml += `<div class="arabic-preview mb-1">${line}</div>`;
+                    } else {
+                        contentHtml += `<br>`;
+                    }
+                });
+            }
+
+            detailModalContent.innerHTML = contentHtml;
+
+            modalEditBtn.onclick = () => {
+                detailModal.hide();
+                startEdit(id);
+            };
+
+            detailModal.show();
+        };
+
+    </script>
+</body>
+
+</html>

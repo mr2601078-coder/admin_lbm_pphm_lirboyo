@@ -1,0 +1,23 @@
+{
+  "name": "Maktabah PPHM Admin",
+  "short_name": "Maktabah PPHM",
+  "description": "Aplikasi Pusat Kendali Maktabah PPHM Lirboyo",
+  "start_url": "MOBILE/index_mobile.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#11998e",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "logo1.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
